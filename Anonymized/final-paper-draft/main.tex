@@ -1,0 +1,56 @@
+% Compile with XeLaTeX. All citations and reference entries are in this file.
+\RequirePackage{fix-cm}
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{fontspec}
+\defaultfontfeatures[\rmfamily]{}
+\setmainfont{TeX Gyre Termes}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Humans vs. AI: Who Knows When to Cut Their Losses?},pdfauthor={Anonymous}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Anonymous\quad Redacted}
+\fancyhead[R]{EAP}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\entry}[1]{\par\noindent\hangindent=0.5in\hangafter=1 #1\par}
+\newcommand{\heading}[1]{{\centering\bfseries #1\par}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\mbox{https://doi.org/#1}}}
+\begin{document}
+\fontsize{12bp}{27.6bp}\selectfont
+\rightskip=0pt plus 1fil
+\hyphenpenalty=10000
+\emergencystretch=1em
+\heading{Humans vs. AI: Who Knows When to Cut Their Losses?}
+
+Imagine a situation in which a long-term project is becoming unprofitable. Should a company that has already spent \$1 million cut its losses or invest more in the hope of recovering that money? The portion of that investment the company cannot recover is a sunk cost. The sunk-cost effect occurs when that past expenditure makes a manager more willing to continue a project, even if further investment is likely to increase the loss. When future costs and returns are clear, should a manager or an artificial intelligence (AI) model assess the project first? Although AI can also be biased, managers should seek an initial recommendation from a model tested on similar financial tasks because it may reduce the influence of past spending and offer consistent advice across comparable situations.
+
+First, AI may reduce the influence of sunk costs by focusing on the future costs and returns of a project. In a meta-analysis, Roth et al. (2015, p.~114) found that past spending could make people more willing to invest further in a project. For a manager, abandoning a project may feel like wasting the money already spent. In an experiment by Arkes and Blumer (1985, p.~129), participants decided whether to fund an aircraft project after a competitor introduced a better plane. Of the 48 participants told that the project was 90\% complete, 41 favored investing. Of the 60 who considered a new proposal, only 10 did. Y.~Chen et al. (2025, Appendix B.2.8) later presented GPT-4 with the same two scenarios. Unlike the human participants in the earlier experiment, GPT-4 showed no clear preference for funding the partly completed project over the proposed one. The contrast suggests that GPT-4 was less sensitive to past spending than people were in this task. Suppose the company in the opening example cannot recover the original \$1 million and needs another \$200,000 to finish the project. If the expected revenue is \$120,000 and stopping costs nothing, continuing would mean an additional loss of \$80,000. If the expected revenue is \$300,000, continuing would yield a net gain of \$100,000. Both calculations leave out the original \$1 million because the company cannot recover it under either option. An initial AI assessment could therefore help a manager focus on whether the expected revenue justifies the extra investment in each case.
+
+Second, AI may offer consistent recommendations across comparable situations, making it easier for managers to review financial decisions. Y.~Chen et al. (2025, Appendix A.2.8) adapted the aircraft problem to two other settings. A retailer had almost finished producing a new dress when a competitor began selling a similar design at just above the retailer's production cost. A company building a warehouse learned that a planned transport route would be canceled. For each setting, the researchers presented GPT-4 with two versions of the decision, one for an ongoing project and one for a new proposal. They ran each version 30 times and compared how often the model recommended investing. They classified GPT-4's responses as rational in all three settings because they found no clear tendency to favor further investment simply because money had already been spent (Y.~Chen et al., 2025, Table~2). This consistency gives managers a basis for comparison, although the study leaves open whether GPT-4 is more consistent than human managers. In the opening example, the project team might stress the \$1 million already spent, while the finance team might emphasize the potential \$80,000 loss. If costs, returns, and risks stay the same, a change in advice would prompt the manager to check whether the model had misread one of the descriptions. A model could still give the same wrong answer each time. For example, always recommending that the company stop would cost it the chance to earn \$100,000 in the higher-revenue case. Consistent advice can therefore help managers compare assessments, provided they also check the accuracy of each one.
+
+Nevertheless, some would argue that managers should assess a project first because AI can also be influenced by sunk costs and may overlook the consequences of stopping. Z.-S.~Chen et~al. (2026) gave four AI models and 306 people the same decision tasks and found that sensitivity to sunk costs varied across models and conditions. Past investment may also reveal information about a project, and a manager may have good reasons to consider the firm's reputation and access to funding (McAfee et al., 2010). These concerns call for a limited advisory role for AI. In an experiment involving 758 consultants, Dell'Acqua et al. (2026) compared performance with and without AI assistance. In a product development exercise, consultants using AI completed 12.2\% more tasks than those working without it. A separate group used financial data and interviews to identify the brand with the greatest growth potential. In that exercise, consultants using AI were about 19 percentage points less likely to choose correctly than those working independently. Because the value of AI assistance depends on the task, a company could test the model on pairs of cases with identical future costs and returns but different amounts already spent. If past spending alone changes its recommendation, the model may be unsuitable for this task. The company should also check whether the model changes its advice when expected revenue rises from \$120,000 to \$300,000. Managers should then check revenue estimates, remaining costs, exit penalties, and regulatory requirements. For example, an exit penalty above \$80,000 could make stopping more expensive than continuing when expected revenue is \$120,000. A manager who knows the contract terms could spot an omitted penalty and reverse the model's recommendation to stop.
+
+In conclusion, when future costs and returns are clear, a tested AI model should offer the first financial assessment. It may reduce the influence of sunk costs and give consistent advice across comparable projects. Managers should weigh exit costs before making the final decision. Future trials could compare managers who receive AI advice with those who assess the same projects independently, tracking both unnecessary spending and missed opportunities. The company in the opening example cannot recover its \$1 million, but it can still decide whether the next \$200,000 is worth spending.
+
+\clearpage
+\heading{References}
+\entry{Arkes, H.~R., \& Blumer, C. (1985). The psychology of sunk cost. \textit{Organizational Behavior and Human Decision Processes, 35}(1), 124–140. \doi{10.1016/0749-5978(85)90049-4}}
+
+\entry{Chen, Y., Kirshner, S.~N., Ovchinnikov, A., Andiappan, M., \& Jenkin, T. (2025). A manager and an AI walk into a bar: Does ChatGPT make biased decisions like we do? \textit{Manufacturing \& Service Operations Management, 27}(2), 354–368. \doi{10.1287/msom.2023.0279}}
+
+\entry{Chen, Z.-S., Jiao, W.-C., Tsang, Y.~P., Wu, C.~H., \& Wang, X.-J. (2026). Do LLMs keep mental accounts? Empirical evidence from hedonic framing, nonfungibility, and sunk cost sensitivity. \textit{Group Decision and Negotiation, 35}(3), Article 61. \doi{10.1007/s10726-026-10017-w}}
+
+\entry{Dell'Acqua, F., McFowland, E., III, Mollick, E., Lifshitz, H., Kellogg, K.~C., Rajendran, S., Krayer, L., Candelon, F., \& Lakhani, K.~R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. \textit{Organization Science, 37}(2), 403–423. \doi{10.1287/orsc.2025.21838}}
+
+\entry{McAfee, R.~P., Mialon, H.~M., \& Mialon, S.~H. (2010). Do sunk costs matter? \textit{Economic Inquiry, 48}(2), 323–336. \doi{10.1111/j.1465-7295.2008.00184.x}}
+
+\entry{Roth, S., Robbert, T., \& Straus, L. (2015). On the sunk-cost effect in economic decision-making: A meta-analytic review. \textit{Business Research, 8}(1), 99–138. \doi{10.1007/s40685-014-0014-8}}
+\end{document}

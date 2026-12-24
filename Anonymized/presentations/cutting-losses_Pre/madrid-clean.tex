@@ -1,0 +1,81 @@
+% Default new-deck Madrid preset; extracted 2026-10-09, promoted 2026-10-21.
+% Load after \usetheme{Madrid} and existing helper definitions, in the preamble.
+% This file defines, but does not activate, the matching title-page variant.
+\RequirePackage{lmodern}
+
+\definecolor{DeepBlue}{RGB}{30,64,175}
+\definecolor{GoodGreen}{RGB}{22,163,74}
+\definecolor{WarnOrange}{RGB}{217,119,6}
+\definecolor{SoftGray}{RGB}{71,85,105}
+\definecolor{SoftBlue}{RGB}{234,242,255}
+\definecolor{SoftGreen}{RGB}{232,247,242}
+\definecolor{SoftAmber}{RGB}{255,244,223}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=DeepBlue}
+\setbeamercolor{alerted text}{fg=WarnOrange}
+\setbeamercolor{block title}{fg=DeepBlue,bg=SoftBlue}
+\setbeamercolor{block body}{fg=black,bg=SoftBlue!45}
+\setbeamercolor{block title alerted}{fg=WarnOrange,bg=SoftAmber}
+\setbeamercolor{block body alerted}{fg=black,bg=SoftAmber!55}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamercolor{frametitle}{fg=DeepBlue,bg=white}
+\setbeamersize{text margin left=0.62cm,text margin right=0.62cm}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.13cm}
+  \begin{beamercolorbox}[wd=\textwidth,sep=0pt]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle\strut\par
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \vskip0.12cm
+  {\color{DeepBlue!22}\hrule width\textwidth height0.5pt}%
+  \vskip0.16cm
+}
+
+\providecommand{\kicker}[1]{}
+\renewcommand{\kicker}[1]{{\small\textcolor{DeepBlue}{\bfseries #1}}\par\vspace{0.08cm}}
+\providecommand{\claim}[1]{}
+\renewcommand{\claim}[1]{{\fontsize{14}{17}\selectfont\bfseries #1}\par\vspace{0.22cm}}
+\providecommand{\support}[1]{}
+\renewcommand{\support}[1]{{\small\textcolor{SoftGray}{#1}}\par}
+\providecommand{\figcredit}[1]{}
+\renewcommand{\figcredit}[1]{\par\vspace{0.05cm}{\scriptsize\textcolor{SoftGray}{#1}}\par}
+\providecommand{\sectionhead}[1]{}
+\renewcommand{\sectionhead}[1]{{\large\bfseries\textcolor{DeepBlue}{#1}}\par\vspace{0.12cm}}
+\providecommand{\metric}[2]{}
+\renewcommand{\metric}[2]{\begin{tabular}{@{}c@{}}{\Large\bfseries\textcolor{DeepBlue}{#1}}\\[0.2em]{\small\textcolor{SoftGray}{#2}}\end{tabular}}
+
+% Activate explicitly for a new cover:
+% \setbeamertemplate{title page}[madrid-clean]
+% Existing deck covers retain their current title-page template.
+\setbeamercolor{madrid clean title}{fg=white,bg=DeepBlue}
+\makeatletter
+\defbeamertemplate{title page}{madrid-clean}{%
+  \centering
+  \vspace{0.1cm}
+  \begin{beamercolorbox}[wd=\textwidth,sep=0.5cm,center,rounded=true,shadow=false]{madrid clean title}
+    {\fontsize{30}{35}\selectfont\bfseries\inserttitle\par}
+    \ifx\insertsubtitle\@empty\else
+      \vspace{0.26cm}
+      {\fontsize{11.5}{15}\selectfont\mdseries\insertsubtitle\par}
+    \fi
+  \end{beamercolorbox}
+  \ifx\beamer@andstripped\@empty\else
+    \vspace{0.62cm}
+    {\fontsize{11}{14}\selectfont\insertauthor\par}
+  \fi
+  \ifx\insertinstitute\@empty\else
+    \vspace{0.26cm}
+    {\small\textcolor{SoftGray}{\insertinstitute}\par}
+  \fi
+  \ifx\insertdate\@empty\else
+    \vspace{0.68cm}
+    {\normalsize\textcolor{DeepBlue}{\insertdate}\par}
+  \fi
+}
+\makeatother

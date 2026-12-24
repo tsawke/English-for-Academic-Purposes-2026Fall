@@ -1,0 +1,64 @@
+\begin{frame}[t,label=part-disagreement]{Different answers need investigation}
+\claim{Disagreement can come from evidence, goals, or different failure patterns.}
+\vspace{0.3cm}\begin{center}\begin{tikzpicture}\node[card] at (0,0) {\large\bfseries Evidence\\[0.25cm]\normalsize\mdseries Did both sides use the same facts and time period?};
+\node[good] at (4.6,0) {\large\bfseries Goals\\[0.25cm]\normalsize\mdseries Are they optimizing accuracy, speed, safety, or fairness?};
+\node[warn] at (9.2,0) {\large\bfseries Errors\\[0.25cm]\normalsize\mdseries Which assumptions or shortcuts could be wrong?};
+\node[align=center,text width=13.4cm,font=\large\bfseries,text=DeepBlue] at (4.6,-2.35) {Disagreement is a signal to inspect the decision.};\end{tikzpicture}\end{center}
+\credit{Analytical framework: presenter synthesis, informed by the preceding cases and Vaccaro et al. (2024).}
+\end{frame}
+
+\begin{frame}[t]{Trust can fail in both directions}
+\claim{People can reject useful advice or follow incorrect advice too readily.}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{.55\textwidth}\centering
+\includegraphics[height=4.1cm]{figures/Dietvorst2015-Fig3-Study1-crop.png}
+\labeltext{Share choosing the model (Study 1).}
+\end{column}
+\begin{column}{.40\textwidth}
+\lead{Undertrust}\labeltext{Seeing model errors can outweigh its better overall record.}\vspace{.45cm}
+\lead{Overreliance}\labeltext{People may accept a wrong suggestion without enough checking.}\vspace{.3cm}
+\labeltext{Aim for appropriate reliance.}
+\end{column}\end{columns}
+\credit{Left: Dietvorst et al. (2015), Fig. 3, Study 1 panel (cropped). Overreliance: Bu\c{c}inca et al. (2021).}
+\end{frame}
+
+\begin{frame}[t]{Collaboration needs the right comparison}
+\claim{Helping a person is different from beating the best performer.}
+\begin{center}\begin{tikzpicture}[x=5.2cm,y=1cm]
+\fill[SoftRed!65] (-.55,-.1) rectangle (0,2.7);\fill[SoftGreen] (0,-.1) rectangle (.95,2.7);
+\draw[SoftGray,dashed] (0,-.1)--(0,2.7);
+\foreach \x in {-.5,0,.5}{\node[font=\small,text=SoftGray] at (\x,-.4){\x};}
+\draw[line width=1.4pt,DeepBlue] (.53,1.9)--(.74,1.9);\fill[DeepBlue] (.64,1.9) circle (2.7pt);
+\draw[line width=1.4pt,WarnOrange] (-.39,.8)--(-.07,.8);\fill[WarnOrange] (-.23,.8) circle (2.7pt);
+\node[anchor=east,align=right,font=\normalsize] at (-.60,1.9){Team vs\\human alone};
+\node[anchor=east,align=right,font=\normalsize] at (-.60,.8){Team vs\\better of human or AI};
+\node[anchor=west,font=\large\bfseries,text=DeepBlue] at (.78,1.9){+0.64};
+\node[anchor=west,font=\large\bfseries,text=WarnOrange] at (.05,.8){$-$0.23};
+\node[font=\small,text=SoftGray] at (.2,-.95){Standardized performance difference (Hedges' $g$); whiskers: 95\% confidence intervals};
+\end{tikzpicture}\end{center}
+\labeltext{106 experiments; 370 effect sizes. These are effect sizes, not percentage-point accuracy changes.}
+\credit{Aggregate effects redrawn from Vaccaro et al. (2024), Fig. 1 and Results, \textit{Nature Human Behaviour}.}
+\end{frame}
+
+\begin{frame}[t]{A pause can reduce blind following}
+\claim{Independent thought before advice can improve how people use AI.}
+\begin{center}\begin{tikzpicture}
+\node[card] (first) at (0,0){\large\bfseries Think first\\[.25cm]\normalsize\mdseries Make an initial choice and record the reason.};
+\node[good] (advice) at (4.6,0){\large\bfseries Reveal advice\\[.25cm]\normalsize\mdseries Compare the recommendation and evidence.};
+\node[warn] (revise) at (9.2,0){\large\bfseries Revise deliberately\\[.25cm]\normalsize\mdseries Accept a change only with a reason.};
+\draw[flow] (first)--(advice);\draw[flow] (advice)--(revise);
+\node[align=center,text width=13cm,font=\normalsize,text=SoftGray] at (4.6,-2.3){199 participants; simulated AI; food-substitution decisions.\\Less overreliance, without a significant overall performance gain over ordinary explanations.};
+\end{tikzpicture}\end{center}
+\credit{Bu\c{c}inca et al. (2021), Sections 3--5, \textit{PACM HCI} (CSCW1). Diagram summarizes an interface principle; final step is presenter advice.}
+\end{frame}
+
+\begin{frame}[t]{Resolve the disputed evidence before choosing a side}
+\claim{Use disagreement as a signal to check the decision.}
+\begin{center}\begin{tikzpicture}
+\foreach \x/\num/\head/\txt in {0/1/Initial judgment/State the choice and reason,3.45/2/Compare/Check facts and goals,6.9/3/Verify/Check outside evidence,10.35/4/Escalate/Use an expert if unresolved}{
+\node[draw=DeepBlue!25,fill=SoftBlue,rounded corners=2pt,align=center,text width=2.75cm,minimum height=2.25cm,inner sep=5pt] at (\x,0){\textcolor{DeepBlue}{\Large\bfseries\num}\\[.2cm]\textbf{\head}\\[.15cm]\small\txt};}
+\foreach \a/\b in {1.55/1.90,5.00/5.35,8.45/8.80}{\draw[flow](\a,0)--(\b,0);}
+\node[align=center,text width=13.6cm,font=\normalsize] at (5.175,-2.3){Example: AI favors a product's forecast sales; a manager flags a supply constraint.\\Check the constraint and rerun the comparison with the same objective.};
+\end{tikzpicture}\end{center}
+\credit{Proposed workflow, informed by Bu\c{c}inca et al. (2021), Dietvorst et al. (2015), and Vaccaro et al. (2024). Example is illustrative.}
+\end{frame}

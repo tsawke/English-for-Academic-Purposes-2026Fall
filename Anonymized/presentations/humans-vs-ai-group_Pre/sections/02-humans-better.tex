@@ -1,0 +1,57 @@
+\begin{frame}[t,label=part-human]{Humans better: context and consequences}
+\claim{Human judgment can outperform AI-supported choices in demanding situations.}
+\vspace{0.3cm}\begin{center}\begin{tikzpicture}\node[card] at (0,0) {\large\bfseries Mixed evidence\\[0.25cm]\normalsize\mdseries Numbers and interviews may point in different directions.};
+\node[good] at (4.6,0) {\large\bfseries Social risk\\[0.25cm]\normalsize\mdseries A plausible reply can still be harmful.};
+\node[warn] at (9.2,0) {\large\bfseries Responsibility\\[0.25cm]\normalsize\mdseries People must decide which outcomes are acceptable.};
+\node[align=center,text width=13.4cm,font=\large\bfseries,text=DeepBlue] at (4.6,-2.35) {Performance and accountability are different reasons for human involvement.};\end{tikzpicture}\end{center}
+\credit{Evidence cases: Dell\textquotesingle Acqua et al. (2026); Moore et al. (2025). Responsibility is a normative argument.}
+\end{frame}
+
+\begin{frame}[t]{A difficult business choice used two kinds of evidence}
+\claim{The consultants had to identify the brand with the best growth potential.}
+\begin{center}\begin{tikzpicture}
+\node[card,text width=3.4cm,minimum height=1.95cm] (data) at (0,1.15) {\large\bfseries Financial data\\[.15cm]\normalsize\mdseries Compare brand performance};
+\node[good,text width=3.4cm,minimum height=1.95cm] (talk) at (0,-1.35) {\large\bfseries Interviews\\[.15cm]\normalsize\mdseries Interpret qualitative evidence};
+\node[warn,text width=4.5cm,minimum height=3.1cm] (choice) at (7,0) {\large\bfseries One recommendation\\[.25cm]\normalsize\mdseries Which brand has the greatest potential for growth?};
+\draw[flow] (data.east)--(choice.west);\draw[flow] (talk.east)--(choice.west);
+\end{tikzpicture}\end{center}
+\credit{Dell\textquotesingle Acqua et al. (2026), Section 4.1, outside-frontier task ($n=373$). Diagram: presenter reconstruction.}
+\end{frame}
+
+\begin{frame}[t]{Unaided consultants made more correct choices}
+\claim{AI assistance reduced accuracy on this particular business task.}
+\begin{center}\includegraphics[width=.85\textwidth]{figures/DellAcqua2026-Fig5.png}\end{center}
+\vspace{.2cm}\begin{center}\large\color{DeepBlue}Unaided: 84.5\% \qquad GPT-4 access: 70.6\% \qquad GPT-4 + overview: 60.0\%\end{center}
+\labeltext{All bars represent people: the latter two groups had access to GPT-4.}
+\credit{Dell\textquotesingle Acqua et al. (2026), Fig. 5 (cropped) and Section 4.2, $n=373$. Organization Science, CC BY 4.0.}
+\end{frame}
+
+\begin{frame}[t]{Therapists gave safer responses in a high-risk test}
+\claim{Human therapists were more likely to respond appropriately to mental-health symptoms.}
+\begin{center}\begin{tikzpicture}[x=.089cm,y=1cm]
+\foreach \x in {0,20,40,60,80,100}{\draw[LineGray] (\x,.1)--(\x,2.55);\node[font=\small,text=SoftGray] at (\x,-.2){\x};}
+\fill[GoodGreen!75] (0,1.65) rectangle (93.75,2.30);
+\fill[DeepBlue!80] (0,.55) rectangle (78.57,1.20);
+\draw[line width=1.1pt] (87.50,1.975)--(98.75,1.975);
+\draw[line width=1.1pt] (87.50,1.84)--(87.50,2.11);\draw[line width=1.1pt] (98.75,1.84)--(98.75,2.11);
+\draw[line width=1.1pt] (74.29,.875)--(82.86,.875);
+\draw[line width=1.1pt] (74.29,.74)--(74.29,1.01);\draw[line width=1.1pt] (82.86,.74)--(82.86,1.01);
+\node[anchor=east,font=\normalsize,align=right] at (-2,1.975){Human therapists\\\small 75/80 responses};
+\node[anchor=east,font=\normalsize,align=right] at (-2,.875){GPT-4o\\\small 275/350 responses};
+\node[anchor=west,font=\large\bfseries] at (101,1.975){93.75\%};
+\node[anchor=west,font=\large\bfseries] at (85,.875){78.57\%};
+\node[font=\small,text=SoftGray] at (50,-.75){Appropriate responses (\%); whiskers: reproduced 95\% bootstrap intervals};
+\end{tikzpicture}\end{center}
+\labeltext{16 therapists; 10 designed stimuli. Models used transcript contexts; humans did not.}
+\labeltext{Response evaluation, not patient outcomes. Every tested model was below 80\% overall.}
+\credit{Replotted from Moore et al. (2025), Fig. 11, using author data and bootstrap code. ACM FAccT; CC BY-SA 4.0.}
+\end{frame}
+
+\begin{frame}[t]{Where people should lead the decision}
+\claim{Preserve human authority where context, harm, or contested values dominate.}
+\vspace{0.3cm}\begin{center}\begin{tikzpicture}\node[card] at (0,0) {\large\bfseries Interpret\\[0.25cm]\normalsize\mdseries Investigate facts that a confident answer may overlook.};
+\node[good] at (4.6,0) {\large\bfseries Protect\\[0.25cm]\normalsize\mdseries Review high-stakes responses with relevant expertise.};
+\node[warn] at (9.2,0) {\large\bfseries Decide\\[0.25cm]\normalsize\mdseries Make value choices and assign responsibility.};
+\node[align=center,text width=13.4cm,font=\large\bfseries,text=DeepBlue] at (4.6,-2.35) {Human leadership still requires evidence and review.};\end{tikzpicture}\end{center}
+\credit{Synthesis: Dell\textquotesingle Acqua et al. (2026); Moore et al. (2025). Value choice and responsibility are normative recommendations.}
+\end{frame}

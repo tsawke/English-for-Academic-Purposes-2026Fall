@@ -1,0 +1,22 @@
+\usetheme{Madrid}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,array,tikz,graphicx,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\input{madrid-clean.tex}
+\setbeamertemplate{title page}[madrid-clean]
+\definecolor{LineGray}{RGB}{209,213,219}
+\definecolor{SoftRed}{RGB}{254,226,226}
+\setbeamerfont{normal text}{size=\normalsize}
+\hypersetup{colorlinks=true,urlcolor=DeepBlue,linkcolor=DeepBlue}
+\urlstyle{same}
+\newcommand{\credit}[1]{\vfill{\scriptsize\color{SoftGray}#1\par}}
+\newcommand{\notecredit}[1]{{\small\color{SoftGray}#1\par}}
+\newcommand{\topiclabel}[1]{{\small\bfseries\color{DeepBlue}#1}\par\vspace{0.15cm}}
+\newcommand{\refitem}[3]{\noindent\textbf{#1}\ #2\par{\color{DeepBlue}\href{https://doi.org/#3}{doi:#3}}\par\vspace{0.16cm}}
+\tikzset{
+  stage/.style={draw=DeepBlue!45,fill=SoftBlue,rounded corners=2pt,align=center,text width=2.8cm,minimum height=1.5cm,inner sep=6pt,font=\normalsize},
+  review/.style={stage,draw=GoodGreen!60,fill=SoftGreen},
+  caution/.style={stage,draw=WarnOrange!55,fill=SoftAmber},
+  flow/.style={-{Latex[length=2mm]},line width=0.8pt,draw=SoftGray}
+}

@@ -1,0 +1,19 @@
+\usetheme{Madrid}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,array,tikz,graphicx,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\input{madrid-clean.tex}
+\setbeamertemplate{title page}[madrid-clean]
+\definecolor{LineGray}{RGB}{209,213,219}
+\definecolor{SoftRed}{RGB}{254,226,226}
+\hypersetup{colorlinks=true,urlcolor=DeepBlue,linkcolor=DeepBlue}
+\urlstyle{same}
+\newcommand{\credit}[1]{\vfill{\scriptsize\color{SoftGray}#1\par}}
+\newcommand{\labeltext}[1]{\par\noindent{\small\color{SoftGray}#1\par}}
+\newcommand{\lead}[1]{{\large\bfseries\color{DeepBlue}#1\par}}
+\newcommand{\refitem}[3]{\noindent\textbf{#1}\ #2\par{\color{DeepBlue}\href{https://doi.org/#3}{doi:#3}}\par\vspace{0.28cm}}
+\tikzset{card/.style={draw=DeepBlue!24,fill=SoftBlue,rounded corners=2pt,align=center,text width=3.6cm,minimum height=2.5cm,inner sep=9pt,font=\normalsize},
+good/.style={card,draw=GoodGreen!35,fill=SoftGreen},
+warn/.style={card,draw=WarnOrange!35,fill=SoftAmber},
+flow/.style={-{Latex[length=2mm]},line width=.8pt,draw=SoftGray}}
